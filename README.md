@@ -22,11 +22,11 @@
 ## Find what you need
 
 - [Overview](#overview) — what the framework provides
-- [Core Philosophy](#core-philosophy) — execution and billing invariants
-- [System Architecture](#system-architecture) — components and event flow
-- [Execution Lifecycle](#execution-lifecycle) — submission and contention
-- [E2E Demo](#e2e-demo) — CPU, stub and contention examples
-- [Project Structure](#project-structure) — source locations
+- [Core Philosophy](#-core-philosophy) — execution and billing invariants
+- [System Architecture](#-system-architecture) — components and event flow
+- [Execution Lifecycle](#-execution-lifecycle) — submission and contention
+- [E2E Demo](#-e2e-demo) — CPU, stub and contention examples
+- [Project Structure](#-project-structure) — source locations
 
 <br />
 
