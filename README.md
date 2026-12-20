@@ -17,49 +17,63 @@
   <img src="https://img.shields.io/badge/llm-token--metered-teal" />
 </p>
 
-<hr>
+<br />
 
+## Find what you need
 
-# Overview
+- [Overview](#overview) — what the framework provides
+- [Core Philosophy](#-core-philosophy) — execution and billing invariants
+- [System Architecture](#-system-architecture) — components and event flow
+- [Execution Lifecycle](#-execution-lifecycle) — submission and contention
+- [E2E Demo](#-e2e-demo) — CPU, stub and contention examples
+- [Project Structure](#-project-structure) — source locations
+
+<br />
+
+## Overview
 
 Krako 2.0 is an event‑sourced distributed execution framework designed specifically for AI workloads.
 
 It provides:
 
-• Deterministic multi‑agent execution  
-• Replay‑safe billing (CPU + LLM tokens)  
-• Claim‑based contention safety  
-• Trust & heartbeat‑driven scheduling  
-• Admission control (OPEN / THROTTLED / CRITICAL)  
-• Logical autoscaling controller  
-• Split line‑item billing architecture  
+- Deterministic multi‑agent execution  
+- Replay‑safe billing (CPU + LLM tokens)  
+- Claim‑based contention safety  
+- Trust & heartbeat‑driven scheduling  
+- Admission control (OPEN / THROTTLED / CRITICAL)  
+- Logical autoscaling controller  
+- Split line‑item billing architecture  
 
 All built on an append‑only event backbone.
 
 ---
 
-# 🧠 Core Philosophy
+<a name="core-philosophy"></a>
+
+## 🧠 Core Philosophy
 
 Krako 2.0 is not a simple task runner.
 
 It is a deterministic execution fabric where:
 
-• Every action is an event  
-• Every cost is replayable  
-• Every claim is deterministic  
-• Every scale decision is traceable  
-• Every ledger entry is idempotent  
+- Every action is an event  
+- Every cost is replayable  
+- Every claim is deterministic  
+- Every scale decision is traceable  
+- Every ledger entry is idempotent  
 
 System invariants:
 
-• No double execution  
-• No double billing  
-• Replay produces identical financial state  
-• Multi‑agent contention is safe  
+- No double execution  
+- No double billing  
+- Replay produces identical financial state  
+- Multi‑agent contention is safe  
 
 ---
 
-# 🏗 System Architecture
+<a name="system-architecture"></a>
+
+## 🏗 System Architecture
 
 ```mermaid
 flowchart LR
@@ -81,28 +95,30 @@ flowchart LR
 
 ---
 
-# 🔄 Execution Lifecycle
+<a name="execution-lifecycle"></a>
 
-## 1️⃣ WorkUnit Submission
+## 🔄 Execution Lifecycle
+
+### 1️⃣ WorkUnit Submission
 
 A WorkUnit includes:
 
-• kind (`cpu` | `llm_pod`)  
-• execution_session_id  
-• priority (p0, p1, p2…)  
-• region  
-• payload (prompt, tokens, etc.)  
+- kind (`cpu` | `llm_pod`)  
+- execution_session_id  
+- priority (p0, p1, p2…)  
+- region  
+- payload (prompt, tokens, etc.)  
 
 Scheduler performs:
 
-• Hard filter (supported_kinds, health, concurrency)  
-• Weighted scoring (capacity, load, trust, region)  
-• Anti‑affinity streak control  
-• Admission enforcement (capacity mode)  
+- Hard filter (supported_kinds, health, concurrency)  
+- Weighted scoring (capacity, load, trust, region)  
+- Anti‑affinity streak control  
+- Admission enforcement (capacity mode)  
 
 ---
 
-## 2️⃣ Multi‑Agent Contention Safety
+### 2️⃣ Multi‑Agent Contention Safety
 
 Agents tail the same event log.
 
@@ -122,12 +138,12 @@ sequenceDiagram
 
 ---
 
-# 🤖 LLM Pod Execution
+## 🤖 LLM Pod Execution
 
 For `kind="llm_pod"`:
 
-• Agent invokes LLM client (stub or OpenAI)  
-• Emits:
+- Agent invokes LLM client (stub or OpenAI)  
+- Emits:
   - `llm.invocation.completed`
   - `workunit.completed`
 
@@ -139,16 +155,16 @@ KRAKO_LLM_PROVIDER=stub | openai
 
 Invocation telemetry includes:
 
-• tokens_in  
-• tokens_out  
-• total_tokens  
-• latency_ms  
-• provider  
-• estimated_cost_usd  
+- tokens_in  
+- tokens_out  
+- total_tokens  
+- latency_ms  
+- provider  
+- estimated_cost_usd  
 
 ---
 
-# 💰 Deterministic Split Billing
+## 💰 Deterministic Split Billing
 
 Two billing line item types:
 
@@ -166,20 +182,20 @@ KRAKO_BILL_LLM_FROM_INVOCATION=1
 
 Ledger guarantees:
 
-• Append‑only  
-• Decimal precision (6dp)  
-• Event‑id idempotent  
-• Replay‑safe  
+- Append‑only  
+- Decimal precision (6dp)  
+- Event‑id idempotent  
+- Replay‑safe  
 
 ---
 
-# 📈 Autoscaling & Admission
+## 📈 Autoscaling & Admission
 
 Capacity modes:
 
-• OPEN  
-• THROTTLED  
-• CRITICAL  
+- OPEN  
+- THROTTLED  
+- CRITICAL  
 
 ```mermaid
 flowchart TD
@@ -191,7 +207,9 @@ flowchart TD
 
 ---
 
-# 🧪 E2E Demo
+<a name="e2e-demo"></a>
+
+## 🧪 E2E Demo
 
 CPU burst example:
 
@@ -219,7 +237,9 @@ python scripts/e2e_demo.py --reset --simulate-pressure auto --burst 3 --polls 6
 
 ---
 
-# 📂 Project Structure
+<a name="project-structure"></a>
+
+## 📂 Project Structure
 
 ```
 src/krako2/
@@ -236,13 +256,13 @@ scripts/
 
 ---
 
-# 🚀 Status
+## 🚀 Status
 
 Krako 2.0 is an actively developed distributed execution prototype designed to evolve into production‑grade AI infrastructure.
 
 ---
 
-# 📜 License
+## 📜 License
 
 Apache 2.0
 
